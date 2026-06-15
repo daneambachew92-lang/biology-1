@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Biology model Exam (99 Items)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f1f5f9; color: #1e293b; display: flex; flex-direction: column; min-height: 100vh; }
+        
+        header { background-color: #047857; color: white; padding: 15px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        header h1 { font-size: 1.3rem; margin-bottom: 5px; }
+        header #exam-meta { font-size: 0.9rem; opacity: 0.9; }
+        
+        .main-container { display: flex; flex-direction: column; flex: 1; padding: 15px; gap: 15px; }
+        
+        .question-panel { background: white; padding: 25px 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
+        .question-number { color: #059669; font-weight: bold; margin-bottom: 12px; font-size: 1rem; text-transform: uppercase; }
+        .question-text { font-size: 1.35rem; font-weight: 600; margin-bottom: 25px; line-height: 1.5; color: #0f172a; }
+        
+        .options-list { list-style: none; }
+        .option-item { margin-bottom: 14px; }
+        .option-item label { display: flex; align-items: center; padding: 16px 20px; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 8px; cursor: pointer; transition: all 0.2s; font-size: 1.1rem; min-height: 60px; }
+        .option-item input { margin-right: 15px; transform: scale(1.4); min-width: 20px; }
+        .option-item.selected label { border-color: #059669; background-color: #ecfdf5; font-weight: 600; }
+
+        .nav-buttons { display: flex; gap: 15px; margin-top: 25px; }
+        button { flex: 1; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1.1rem; text-align: center; }
+        .btn-secondary { background: #e2e8f0; color: #475569; }
+        .btn-primary { background: #059669; color: white; }
+        .btn-success { background: #10b981; color: white; }
+
+        .status-sidebar { background: white; border-radius: 8px; border: 1px solid #e2e8f0; padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+        .timer-box { background: #fef2f2; border: 1px solid #fca5a5; color: #dc2626; padding: 12px; border-radius: 6px; text-align: center; font-size: 1.5rem; font-weight: bold; }
+        
+        .grid-title { font-size: 0.9rem; font-weight: bold; color: #64748b; text-transform: uppercase; text-align: center; }
+        .question-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-height: 300px; overflow-y: auto; padding-right: 5px; }
+        .grid-item { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 10px 5px; text-align: center; border-radius: 6px; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
+        .grid-item.active { border: 2px solid #059669; color: #059669; background: #ecfdf5; }
+        .grid-item.answered { background: #059669; color: white; border-color: #059669; }
+
+        .results-card { background: white; padding: 30px 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin: 20px 15px; }
+        .score-display { font-size: 3.5rem; font-weight: bold; color: #059669; margin: 15px 0; text-align: center; }
+        
+        .review-section { margin-top: 35px; text-align: left; }
+        .review-title { font-size: 1.4rem; font-weight: bold; margin-bottom: 20px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+        .review-item { padding: 20px; border-radius: 8px; margin-bottom: 20px; border-left: 6px solid #cbd5e1; background: #f8fafc; }
+        .review-item.correct-analysis { border-left-color: #10b981; background: #f0fdf4; }
+        .review-item.wrong-analysis { border-left-color: #ef4444; background: #fef2f2; }
+        
+        .status-badge { inline-size: max-content; padding: 4px 10px; font-size: 0.85rem; font-weight: bold; border-radius: 4px; text-transform: uppercase; margin-bottom: 10px; display: block; }
+        .badge-correct { background: #dcfce7; color: #15803d; }
+        .badge-wrong { background: #fee2e2; color: #b91c1c; }
+        
+        .explanation-box { margin-top: 12px; padding: 12px; background: white; border-radius: 6px; border: 1px dashed #cbd5e1; font-size: 0.95rem; line-height: 1.5; color: #475569; }
+        .hidden { display: none !important; }
+
+        @media (min-width: 768px) {
+            .main-container { flex-direction: row; padding: 30px; gap: 30px; }
+            .question-panel { flex: 3; padding: 40px; }
+            .status-sidebar { flex: 1; padding: 30px; max-height: 520px; }
+            header { text-align: left; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; }
+            header h1 { font-size: 1.6rem; margin-bottom: 0; }
+            .results-card { max-width: 800px; margin: 40px auto; padding: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Biology Practice Portal 2018/2026 
+        Created by Dane Ambachew .</h1>
+        <div id="exam-meta">Items: 99 Questions| Time: 02:20:00</div>
+    </header>
+
+    <div class="main-container" id="quiz-container">
+        <div class="question-panel">
+            <div>
+                <div class="question-number" id="q-num-label">Question 1</div>
+                <div class="question-text" id="q-text">Loading Exam Database...</div>
+                <ul class="options-list" id="options-container"></ul>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn-secondary" id="prev-btn" onclick="changeQuestion(-1)">Previous</button>
+                <button class="btn-primary" id="next-btn" onclick="changeQuestion(1)">Next</button>
+                <button class="btn-success hidden" id="submit-btn" onclick="showResults()">Finish & Score</button>
+            </div>
+        </div>
+
+        <div class="status-sidebar">
+            <div>
+                <div class="grid-title" style="margin-bottom: 8px;">Time Remaining</div>
+                <div class="timer-box" id="timer">02:20:00</div>
+            </div>
+            <div>
+                <div class="grid-title" style="margin-bottom: 12px;">Progress Monitor (Scrollable)</div>
+                <div class="question-grid" id="nav-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-card hidden" id="results-container">
+        <h2>Performance Dashboard</h2>
+        <div class="score-display" id="score-text">0%</div>
+        <p id="feedback-text" style="text-align: center; margin-bottom: 25px; line-height: 1.5; font-size: 1.1rem; color: #475569;"></p>
+        <div style="text-align: center; margin-bottom: 30px;">
+            <button class="btn-primary" onclick="window.location.reload()" style="width: 100%; max-width: 250px;">Restart Exam</button>
+        </div>
+        <div class="review-section">
+            <div class="review-title">Itemized Analysis & Explanations</div>
+            <div id="review-list-container"></div>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive 100 Hard Matric Biology Questions Dataset
+        const quizData = [
+            {
+                question: "Which component of cellular respiration produces the most NADH per single cycle?",
+                options: ["Glycolysis", "Link Reaction", "Krebs Cycle", "Electron Transport Chain"],
+                correct: 2,
+                explanation: "The Krebs Cycle yields 3 NADH molecules per acetyl-CoA turned (6 per glucose molecule), surpassing all other single respiratory phases."
+            },
+            {
+                question: "What happens to a plant cell with a solute potential of -0.7 MPa when kept in a water solution of -0.3 MPa?",
+                options: ["Plasmolysis occurs", "Water enters expanding turgor pressure", "Solutes leave the vacuole", "Dynamic equilibrium is instantly met"],
+                correct: 1,
+                explanation: "Water follows potential gradients from high (-0.3 MPa) to low (-0.7 MPa), moving inward and inflating cell turgor pressure."
+            },
+            {
+                question: "Which enzymatic capability differentiates Prokaryotic DNA Polymerase I from DNA Polymerase III?",
+                options: ["5' to 3' Polymerase elongation speed", "3' to 5' Exonuclease proofreading action", "5' to 3' Exonuclease activity for primer degradation", "Lagging strand phosphodiester synthesis ligation"],
+                correct: 2,
+                explanation: "DNA Polymerase I possesses a specialized 5' to 3' exonuclease mechanism used to excise RNA primers during processing."
+            },
+            {
+                question: "A classic dihybrid cross ratio of 9:3:3:1 that shifts to a 9:7 distribution points to which structural phenomenon?",
+                options: ["Incomplete dominance interaction", "Complementary gene epistasis masking", "Chromosomal non-disjunction variants", "Linked crossing over during Prophase I"],
+                correct: 1,
+                explanation: "A 9:7 phenotypic ratio indicates complementary epistatic interactions where homozygous recessive status at either locus masks development."
+            },
+            {
+                question: "Which horizontal gene transfer vehicle requires direct physical cell-to-cell structural contact via a specialized pilus structure?",
+                options: ["Transduction", "Transformation", "Conjugation", "Transposition"],
+                correct: 2,
+                explanation: "Conjugation depends on a dynamic physical connection (sex pilus) to copy plasmid strands between donor and recipient cells."
+            },
+            {
+                question: "During light-dependent photosynthesis, where exactly do hydrogen protons collect to establish a strong chemiosmotic gradient?",
+                options: ["Chloroplast stroma matrices", "Inner mitochondrial membranes", "Thylakoid lumen spaces", "Intermembrane envelope boundaries"],
+                correct: 2,
+                explanation: "Protons are actively pumped and split inside the thylakoid lumen, generating the structural proton-motive force used by ATP synthase."
+            },
+            {
+                question: "Which specific enzyme catalyzes the configuration binding of carbon dioxide to Ribulose 1,5-bisphosphate during the Calvin cycle?",
+                options: ["PEP Carboxylase", "RuBisCO", "Phosphofructokinase", "ATP Synthase Complex"],
+                correct: 1,
+                explanation: "RuBisCO coordinates carbon fixation by attaching carbon dioxide to RuBP, initiating the dark cycle synthesis pathway."
+            },
+            {
+                question: "What structural adaptation protects extreme halophiles from cell dehydration in highly concentrated brine environments?",
+                options: ["Pumping out external sodium ions", "Accumulating high internal potassium osmoprotectants", "Developing dense lipid bilayer coverings", "Synthesizing rigid starch storage shells"],
+                correct: 1,
+                explanation: "Halophiles accumulate intracellular potassium ions to match or exceed external osmotic pressures without disrupting metabolic function."
+            },
+            {
+                question: "Which structural element initiates the cellular apoptosis cascade upon detecting critical DNA damage mutations?",
+                options: ["Lysosome bursting action", "Cytochrome c release from mitochondria", "Golgi vesicle chemical structural changes", "Peroxisome oxidation enzyme drops"],
+                correct: 1,
+                explanation: "Mitochondrial outer membrane permeabilization releases Cytochrome c into the cytosol, activating the destructive caspase enzyme chain."
+            },
+            {
+                question: "A mutation that changes a codon sequence from UAC to UAA results in which specific type of transcriptional structural variation?",
+                options: ["Silent modification error", "Missense substitution shift", "Nonsense premature termination", "Frameshift phase deletion step"],
+                correct: 2,
+                explanation: "UAA is a stop codon; changing a normal amino acid codon to a stop codon creates a premature termination point known as a nonsense mutation."
+            },
+            {
+                question: "Which unique molecular configuration allows competitive enzyme inhibitors to disrupt active metabolic pathways?",
+                options: ["Binding to allosteric target nodes", "Altering primary polypeptide sequence configurations", "Mimicking structural active site substrate configurations", "Covalently destroying secondary enzyme configurations"],
+                correct: 2,
+                explanation: "Competitive inhibitors share close structural geometry with the intended substrate, allowing them to block active sites directly."
+            },
+            {
+                question: "Which plant hormone coordinates immediate stomatal closure responses when roots communicate extreme environmental drought conditions?",
+                options: ["Indole-3-acetic acid (Auxin)", "Gibberellic Acid variants", "Abscisic Acid (ABA)", "Ethylene maturation gas"],
+                correct: 2,
+                explanation: "Abscisic Acid binds to guard cell receptors during drought stress, initiating ion effluxes that cause rapid loss of turgor and close stomata."
+            },
+            {
+                question: "What specific mechanism prevents multiple sperm entries (polyspermy) during the fast block stage of marine egg fertilization?",
+                options: ["Cortical granule exocytosis membrane hardening", "Rapid influx of sodium ions causing egg membrane depolarization", "Enzymatic destruction of surface bindin receptors", "Secreted jelly coat layer thickening structural actions"],
+                correct: 1,
+                explanation: "The fast block is an electrical response triggered by a rapid sodium influx that shifts the egg membrane potential from negative to positive."
+            },
+            {
+                question: "Which functional system is directly responsible for transporting synthesized lipids and steroids throughout eukaryotic cells?",
+                options: ["Rough Endoplasmic Reticulum channels", "Smooth Endoplasmic Reticulum networks", "Lysosomal transport vesicles", "Peroxisomal membrane channels"],
+                correct: 1,
+                explanation: "The Smooth Endoplasmic Reticulum houses the essential enzyme complexes required for lipid, phospholipid, and steroid synthesis pathways."
+            },
+            {
+                question: "Which secondary messenger molecule is mobilized inside muscle cells when epinephrine activates a G-protein coupled receptor?",
+                options: ["Inositol trisphosphate (IP3)", "Cyclic Adenosine Monophosphate (cAMP)", "Tyrosine kinase ions", "Nicotinamide adenine dinucleotide complexes"],
+                correct: 1,
+                explanation: "Activated adenylyl cyclase converts ATP into cAMP, which functions as a secondary messenger to activate Protein Kinase A cascades."
+            },
+            {
+                question: "Which structural feature allows retroviruses to integrate their genetic material directly into host cell nuclear genomes?",
+                options: ["RNA-dependent RNA polymerase enzymes", "Reverse transcriptase coupled with integrase action", "Capsid outer coat proteins matching nuclear pores", "Transforming bacteriophage tail assemblies"],
+                correct: 1,
+                explanation: "Reverse transcriptase writes viral RNA into double-stranded DNA, which is then spliced into the host genome by viral integrase."
+            },
+            {
+                question: "Which specific phase of Prophase I involves the visible crossing over and exchange of genetic material via chiasmata configurations?",
+                options: ["Leptotene phase initiation", "Zygotene synaptonemal tracking", "Pachytene condensation matching", "Diplotene terminal separation"],
+                correct: 2,
+                explanation: "Crossing over occurs during the pachytene stage once the synaptonemal complex fully stabilizes homologous chromosome pairs."
+            },
+            {
+                question: "What happens to mammalian respiration rates when blood carbon dioxide levels rise and lower arterial pH?",
+                options: ["Medulla oblongata signals slower breathing patterns", "Carotid chemoreceptors trigger hyperventilation clearance", "Hemoglobin increases structural affinity for oxygen binding", "Diaphragm muscles restrict volume contraction shifts"],
+                correct: 1,
+                explanation: "Elevated carbon dioxide creates carbonic acid, lowering pH. Central and peripheral chemoreceptors detect this to trigger hyperventilation."
+            },
+            {
+                question: "Which specialized adaptive feature prevents counter-current oxygen exchange efficiencies from failing in teleost fish gills?",
+                options: ["Concurrent blood-to-water flow channels", "Opposite directional flows of respiratory blood and oxygenated water", "Perpendicular vascular grid surface systems", "Intermittent lung pocket pumping actions"],
+                correct: 2,
+                explanation: "By running blood opposite to water flow, a constant concentration gradient is maintained, allowing maximum oxygen extraction."
+            },
+            {
+                question: "Which molecular complex identifies and escorts damaged or misfolded proteins into a proteasome for degradation?",
+                options: ["Chaperonin folding cages", "Ubiquitin tag proteins", "Clathrin coat structural networks", "Signal recognition particle tags"],
+                correct: 1,
+                explanation: "Ubiquitin acts as a molecular tag; covalent attachment of a ubiquitin chain targets worn or misfolded proteins to the proteasome."
+            },
+            {
+                question: "What is the primary function of the Casparian strip located within the endodermal cell walls of plant roots?",
+                options: ["Accelerating apoplastic water movement pathways", "Forcing mineral solutions into symplastic transport paths", "Storing synthesized starch matrices for root expansion", "Preventing physical pathogen access to cortical areas"],
+                correct: 1,
+                explanation: "The suberin-rich Casparian strip blocks the apoplast pathway, forcing water and minerals to cross a selective cell membrane into the symplast."
+            },
+            {
+                question: "Which specific structural component forms the contractile ring that pinches animal cells apart during cytokinesis?",
+                options: ["Alpha and beta tubulin microprotofilaments", "Actin microfilaments working with myosin motor units", "Keratin intermediate filaments anchoring structural layers", "Kinetochore microtubule structural configurations"],
+                correct: 1,
+                explanation: "Cytokinesis in animal cells relies on an actin-myosin contractile ring that constricts to pinch the plasma membrane inward."
+            },
+            {
+                question: "Which antibody isotype exists as a pentameric molecule, making it highly effective at agglutinating antigens during early immune responses?",
+                options: ["Immunoglobulin G (IgG)", "Immunoglobulin A (IgA)", "Immunoglobulin M (IgM)", "Immunoglobulin E (IgE)"],
+                correct: 2,
+                explanation: "IgM forms a pentameric structure with 10 antigen-binding sites, allowing it to efficiently agglutinate pathogens during initial exposures."
+            },
+            {
+                question: "Which evolutionary pattern explains how unrelated species develop similar functional traits due to matching environmental pressures?",
+                options: ["Divergent structural evolution", "Convergent structural evolution", "Adaptive radiation diversification", "Allopatric speciation events"],
+                correct: 1,
+                explanation: "Convergent evolution occurs when distinct lineages develop analogous structures independently to solve similar environmental challenges."
+            },
+            {
+                question: "Which unique compound serves as the primary electron donor for anoxygenic photosynthetic bacteria like purple sulfur bacteria?",
+                options: ["Water molecules (H2O)", "Hydrogen Sulfide gas (H2S)", "Molecular Oxygen clusters (O2)", "Methane molecules (CH4)"],
+                correct: 1,
+                explanation: "Purple sulfur bacteria use hydrogen sulfide (H2S) rather than water as an electron donor, producing elemental sulfur instead of oxygen gas."
+            },
+            {
+                question: "What unique mechanism prevents self-pollination in monoecious plants displaying distinct protandry behaviors?",
+                options: ["Anatomical structure shape mismatch designs", "Pollen grain chemical self-incompatibility processing", "Temporal separation where anthers mature before stigmas", "Sterilization configurations on female flower clusters"],
+                correct: 2,
+                explanation: "Protandry is a temporal strategy where male anthers shed pollen before the female stigmas on the same plant become receptive."
+            },
+            {
+                question: "Which structural element functions as the primary calcium ion storage bank inside skeletal muscle fibers?",
+                options: ["Mitochondrial matrix spaces", "Sarcoplasmic Reticulum networks", "T-tubule channel systems", "Sarcolemma membrane invaginations"],
+                correct: 1,
+                explanation: "The sarcoplasmic reticulum is a specialized endoplasmic reticulum that regulates muscle contractions by storing and releasing calcium ions."
+            },
+            {
+                question: "Which cellular junction profile establishes a leak-proof barrier that prevents fluid movement between adjacent animal epithelial cells?",
+                options: ["Desmosome mechanical anchors", "Gap junction communication pores", "Tight junctions (occluding zones)", "Plasmodesmata cytoplasmic bridges"],
+                correct: 2,
+                explanation: "Tight junctions fuse adjacent cell membranes together, blocking intercellular transport and preventing leaks across epithelial sheets."
+            },
+            {
+                question: "Which dynamic process shifts membrane potentials from -70mV up to +30mV during an axon action potential?",
+                options: ["Massive efflux of potassium ions", "Rapid influx of sodium ions via voltage-gated channels", "Active pumping by sodium-potassium ATPase units", "Chloride ion channel stabilization actions"],
+                correct: 1,
+                explanation: "Depolarization occurs when voltage-gated sodium channels open rapidly, allowing sodium ions to rush down their electrochemical gradient."
+            },
+            {
+                question: "Which key ecosystem dynamic describes the accumulating concentration of toxins within top-tier apex predators?",
+                options: ["Eutrophication nutrient scaling", "Biomagnification up food chains", "Bioaccumulation tissue collection tracking", "Primary productivity energy transfers"],
+                correct: 1,
+                explanation: "Biomagnification refers to the increasing concentration of persistent, fat-soluble toxins at higher trophic levels of a food web."
+            },
+            {
+                question: "Which secondary structural configuration is stabilized primarily by hydrogen bonds along a protein's polypeptide backbone?",
+                options: ["Alpha-helix coils and beta-pleated sheets", "Disulfide bridge linkages between cysteine units", "Hydrophobic core clustering forces", "Ionic salt bridge interactions between R-groups"],
+                correct: 0,
+                explanation: "Secondary protein structures like alpha-helices and beta-pleated sheets are stabilized by hydrogen bonding along the polypeptide backbone."
+            },
+            {
+                question: "Which structural feature prevents matching homologous chromosomes from drifting apart during Metaphase I of meiosis?",
+                options: ["Centromere fusion points", "The synaptonemal complex mesh network", "Chiasmata configurations combined with sister chromatid cohesion", "Kinetochore microtubule pulling balances"],
+                correct: 2,
+                explanation: "Chiasmata hold homologous chromosome pairs together, counterbalancing the outward pull of kinetochore microtubules during Metaphase I."
+            },
+            {
+                question: "Which hormone activates the breakdown of stored glycogen into free blood glucose during fasting periods?",
+                options: ["Insulin production cascades", "Glucagon release from pancreatic alpha cells", "Somatostatin monitoring regulation", "Thyroxine baseline adjustments"],
+                correct: 1,
+                explanation: "Glucagon is released by pancreatic alpha cells during low blood sugar conditions to stimulate hepatic glycogenolysis and gluconeogenesis."
+            },
+            {
+                question: "Which thermodynamic concept explains why large quantities of energy are lost as metabolic heat across trophic levels?",
+                options: ["First Law of Thermodynamics", "Second Law of Thermodynamics", "Law of Conservation of Mass", "Le Chatelier's Equilibrium Principles"],
+                correct: 1,
+                explanation: "The Second Law states that energy transfers increase entropy, meaning energy conversions are inefficient and lose heat to the environment."
+            },
+            {
+                question: "Which functional region on an operon serves as the primary binding site for RNA Polymerase complexes to initiate transcription?",
+                options: ["Regulatory repressor gene nodes", "Operator control gates", "Promoter sequences", "Structural structural sequence lines"],
+                correct: 2,
+                explanation: "The promoter region contains specific sequence configurations that align and bind RNA polymerase to start gene transcription."
+            },
+            {
+                question: "Which structural step creates the driving forces for water columns moving up tall trees via the cohesion-tension mechanism?",
+                options: ["Active root pressure pumping actions", "Capillary action inside narrow xylem channels", "Transpiration water evaporation from leaf stomata", "Phloem loading osmotic pressure differentials"],
+                correct: 2,
+                explanation: "Transpiration creates a negative pressure pull at the leaf level that draws a continuous, cohesive column of water upward through the xylem."
+            },
+            {
+                question: "Which functional adaptation allows C4 plants to minimize photorespiration under high heat conditions?",
+                options: ["Fixing CO2 at night via CAM tracking pathways", "Spatially separating initial carbon capture from the Calvin cycle", "Utilizing RuBisCO exclusively inside epidermal tissue coats", "Closing stomata during daytime operational phases"],
+                correct: 1,
+                explanation: "C4 plants fix carbon in mesophyll cells, then move it to bundle-sheath cells to keep CO2 concentrations around RuBisCO high and limit photorespiration."
+            },
+            {
+                question: "Which primary factor determines the specific migration distances of DNA fragments during agarose gel electrophoresis?",
+                options: ["Overall molecular configuration shapes", "Total base pair count size weights", "Varying base sequence GC content ratios", "Isotope labeling profile variations"],
+                correct: 1,
+                explanation: "Since DNA has a uniform negative charge, the gel matrix acts as a sieve where shorter fragments migrate faster and farther than longer ones."
+            },
+            {
+                question: "Which specific immune cell acts as the primary factory and source of circulating antibody proteins?",
+                options: ["Cytotoxic T lymphocytes (CD8+)", "Differentiated Plasma B cells", "Natural Killer (NK) defensive units", "Helper T cell coordinators (CD4+)"],
+                correct: 1,
+                explanation: "Activated B cells differentiate into plasma cells, which function as specialized factories that mass-produce specific antibodies."
+            },
+            {
+                question: "Which evolutionary mechanism causes random, non-adaptive shifts in allele frequencies within small, isolated populations?",
+                options: ["Directional natural selection pressures", "Genetic drift occurrences", "Stabilizing selective matching forces", "Balanced polymorphism selection profiles"],
+                correct: 1,
+                explanation: "Genetic drift represents random fluctuations in allele frequencies that can lead to non-adaptive evolutionary changes, especially in small populations."
+            },
+            {
+                question: "Which structural feature lines the inner surfaces of intestinal epithelial tracks to maximize nutrient absorption?",
+                options: ["Cilia projections clearing mucous", "Microvilli forming a brush border surface", "Flagella extensions spinning solution balances", "Keratin layers defending structural paths"],
+                correct: 1,
+                explanation: "Microvilli are tiny plasma membrane foldings that increase the surface area of intestinal epithelial cells to maximize nutrient absorption."
+            },
+            {
+                question: "Which functional step resets the configuration of myosin heads during the skeletal muscle contraction cycle?",
+                options: ["Binding of a fresh ATP molecule to the myosin head", "Hydrolysis of ATP into ADP and Pi complexes", "Release of bound calcium ions from troponin nodes", "Binding of actin to crossbridge structures"],
+                correct: 0,
+                explanation: "Binding of a new ATP molecule causes the myosin head to detach from actin, allowing the crossbridge cycle to continue."
+            },
+            {
+                question: "Which renal process occurs exclusively inside the Bowman's capsule region of a nephron unit?",
+                options: ["Active transport secretion pathways", "Non-selective, pressure-driven ultrafiltration", "Facilitated nutrient reabsorption loops", "Osmotic water extraction concentration steps"],
+                correct: 1,
+                explanation: "Hydrostatic blood pressure drives non-selective ultrafiltration across the podocyte barrier in Bowman's capsule, forming the initial filtrate."
+            },
+            {
+                question: "Which specialized signaling system involves cells releasing signaling molecules that bind to receptors on the exact same cell?",
+                options: ["Endocrine long-range delivery paths", "Paracrine localized network tracking", "Autocrine signaling paths", "Juxtacrine contact dependency setups"],
+                correct: 2,
+                explanation: "Autocrine signaling occurs when a cell secretes local mediators that bind to receptors on its own surface, regulating its own activity."
+            },
+            {
+                question: "Which enzyme uses a built-in RNA template to maintain chromosomal end integrity during replication?",
+                options: ["DNA Primase coordinators", "Telomerase complex units", "Topoisomerase relaxation proteins", "Helicase unwinding motor enzymes"],
+                correct: 1,
+                explanation: "Telomerase carries an internal RNA template to extend repetitive 3' chromosomal ends, preventing gene loss over rounds of division."
+            },
+            {
+                question: "Which unique structural property allows water molecules to display high surface tension and cohesive properties?",
+                options: ["Non-polar covalent geometry layouts", "Intermolecular hydrogen bonding networks", "Van der Waals dispersion force variations", "Ionic structural salt interactions"],
+                correct: 1,
+                explanation: "Water's highly polar structure allows it to form extensive hydrogen-bonding networks that generate significant cohesion and surface tension."
+            },
+            {
+                question: "Which metabolic compound acts as the ultimate terminal electron acceptor at the end of the mitochondrial transport chain?",
+                options: ["NAD+ coenzymes", "Molecular Oxygen gas (O2)", "Water molecules (H2O)", "Cytochrome c protein complexes"],
+                correct: 1,
+                explanation: "Oxygen functions as the final electron acceptor, combining with low-energy electrons and free protons to form water."
+            },
+            {
+                question: "Which plant tissue layout functions as the primary transport route for distributing photosynthesized sugars?",
+                options: ["Xylem vessels and tracheids", "Sieve-tube elements and companion cells in phloem", "Parenchyma cell storage tracks", "Sclerenchyma supportive fiber lines"],
+                correct: 1,
+                explanation: "The phloem uses living sieve-tube elements and companion cells to move sugars from source tissues to metabolic sinks via bulk flow."
+            },
+            {
+                question: "Which structural change occurs when an unfertilized egg completes its final meiotic division stages?",
+                options: ["Ovulation triggers Meiosis I resolution", "Sperm penetration triggers the completion of Meiosis II", "Prophase I blocks drop during puberty tracking", "Zygote cleavage initiates chromosome reductions"],
+                correct: 1,
+                explanation: "Secondary oocytes remain arrested in Metaphase II until fertilization triggers calcium waves that complete the final meiotic division."
+            },
+            {
+                question: "Which condition triggers the lac operon to achieve its highest transcription rates?",
+                options: ["High glucose concentrations, low lactose availability", "Low glucose levels combined with high lactose availability", "Both glucose and lactose completely saturated", "Both glucose and lactose entirely absent from local mediums"],
+                correct: 1,
+                explanation: "Low glucose raises cAMP levels to activate CAP, while high lactose inactivates the repressor, maximizing transcription rates."
+            },
+            {
+                question: "Which molecular complex removes non-coding intron segments from primary eukaryotic pre-mRNA transcripts?",
+                options: ["Ribosome subunit assemblies", "Spliceosomes composed of snRNPs", "Proteasome degradation structural systems", "RNA Polymerase II transcription tails"],
+                correct: 1,
+                explanation: "Spliceosomes recognize specific consensus sequences at intron boundaries to loop, cut, and ligate exon sequences into mature mRNA."
+            },
+            {
+                question: "Which mechanism allows diverse specialized tissues to form from an organism's single initial zygotic genome?",
+                options: ["Differential gene expression across lineages", "Random mutations during early cleavage stages", "Loss of unneeded genes in specialized cells", "Varying chromosome distributions across organs"],
+                correct: 0,
+                explanation: "Cell specialization depends on differential gene expression governed by localized transcription factors, not changes to the underlying DNA sequence."
+            },
+            {
+                question: "Which factor primarily limits the size and length of food chains within natural ecosystems?",
+                options: ["High predation risks for apex predators", "Inefficient energy transfers between trophic levels", "Territorial conflicts within populations", "Varying reproductive cycles among species"],
+                correct: 1,
+                explanation: "Because only about 10% of energy transfers successfully to the next trophic level, ecosystems rarely support more than 4-5 link tiers."
+            },
+            {
+                question: "Which enzyme relieves torsional strain ahead of replicating DNA forks by cutting and rejoining phosphodiester backbones?",
+                options: ["DNA Helicase", "Topoisomerase (DNA Gyrase)", "Single-Stranded Binding Proteins", "DNA Ligase links"],
+                correct: 1,
+                explanation: "Topoisomerases break and reform DNA phosphate backbones to relieve the supercoiling strain caused by helicase unwinding."
+            },
+            {
+                question: "Which structural element determines the distinct antigen binding specificity on an immunoglobulin molecule?",
+                options: ["Constant regions of heavy chains", "Variable domains of both heavy and light chains", "Disulfide bridge placement variations", "Carbohydrate sidechain attachments"],
+                correct: 1,
+                explanation: "The variable domains ($V_H$ and $V_L$) feature hypervariable loops that form unique binding pockets customized to specific antigen shapes."
+            },
+            {
+                question: "Which target system returns a depolarized nerve membrane back to its negative resting potential (-70mV)?",
+                options: ["Opening voltage-gated sodium channels", "Opening voltage-gated potassium channels for potassium efflux", "Inactivating the sodium-potassium ATPase pump", "Influxing calcium ions into presynaptic zones"],
+                correct: 1,
+                explanation: "Repolarization occurs when voltage-gated potassium channels open, allowing potassium ions to exit the cell down their electrochemical gradient."
+            },
+            {
+                question: "Which hormone stimulates uterine contractions during labor using a classic positive feedback loop?",
+                options: ["Progesterone maintenance loops", "Oxytocin release from the posterior pituitary", "Prolactin signaling", "Luteinizing Hormone (LH) spikes"],
+                correct: 1,
+                explanation: "Oxytocin stimulates uterine contractions, which drive further oxytocin release in a positive feedback loop that continues until birth."
+            },
+            {
+                question: "Which specific phase of cellular mitosis features sister chromatids separating and moving toward opposite spindle poles?",
+                options: ["Prophase alignment tracks", "Metaphase plate locking", "Anaphase spindle tracking", "Telophase envelope reconstruction"],
+                correct: 2,
+                explanation: "During anaphase, separase enzymes cleave cohesin proteins, allowing spindle fibers to pull sister chromatids to opposite poles."
+            },
+            {
+                question: "Which tracking mechanism explains the high evolutionary fitness advantage found in sickle-cell trait carriers in malaria-prone regions?",
+                options: ["Genetic bottleneck events", "Heterozygote advantage selection dynamics", "Frequency-dependent stabilization lines", "Directional disruptive selection shifts"],
+                correct: 1,
+                explanation: "Heterozygotes ($HbA/HbS$) possess structural resistance to malaria without developing severe sickle-cell disease, keeping both alleles in the gene pool."
+            },
+            {
+                question: "Which organelle synthesizes carbohydrate chains for glycoproteins and packages materials into secretory vesicles?",
+                options: ["Peroxisome oxidation bodies", "The Golgi Apparatus network", "Lysosomal structures", "Nucleolus assembly cores"],
+                correct: 1,
+                explanation: "The Golgi apparatus modifies, sorts, and packages proteins and lipids from the endoplasmic reticulum for secretion or internal use."
+            },
+            {
+                question: "Which evolutionary step creates new, novel alleles within a closed gene pool?",
+                options: ["Independent assortment reshuffling", "Genetic recombination during crossing over", "Random gene mutation events", "Assortative mating selection shifts"],
+                correct: 2,
+                explanation: "While independent assortment and crossing over reorganize existing variations, mutations are the sole source of entirely new alleles."
+            },
+            {
+                question: "Which process uses the electrochemical energy of a proton gradient to synthesize ATP inside mitochondria?",
+                options: ["Substrate-level phosphorylation", "Chemiosmosis via ATP Synthase", "The citric acid conversion cycle", "Beta-oxidation lipid pathways"],
+                correct: 1,
+                explanation: "Chemiosmosis relies on protons flowing down their electrochemical gradient through ATP synthase to drive ATP production."
+            },
+            {
+                question: "Which specialized cell layer forms the adaptive gas exchange surface inside mammalian lung networks?",
+                options: ["Ciliated columnar epithelial cells", "Simple squamous epithelium of alveolar walls", "Stratified protective skin layouts", "Cuboidal secretion duct systems"],
+                correct: 1,
+                explanation: "Thin, simple squamous epithelial cells minimize diffusion distances, allowing rapid gas exchange between alveoli and capillaries."
+            },
+            {
+                question: "Which immune cell actively destroys virus-infected and cancerous cells by recognizing missing MHC Class I surface proteins?",
+                options: ["Helper T lymphocytes", "Differentiated Plasma Cells", "Natural Killer (NK) cells", "Basophil inflammatory cells"],
+                correct: 2,
+                explanation: "Natural Killer cells monitor surface proteins and destroy cells that lack standard MHC Class I markers, a common sign of infection or cancer."
+            },
+            {
+                question: "Which specialized plant cells use thick, lignified secondary walls to provide flexible mechanical support within vascular bundles?",
+                options: ["Parenchyma cells", "Collenchyma structural groupings", "Sclerenchyma fibers and sclereids", "Epidermal pavement formations"],
+                correct: 2,
+                explanation: "Sclerenchyma cells develop rigid, lignified secondary cell walls and typically die at maturity, providing structural support to plant tissues."
+            },
+            {
+                question: "Which molecular mechanism regulates transcription by causing chromatin to condense and silence gene expression?",
+                options: ["Histone acetylation styling changes", "DNA methylation patterns on cytosine bases", "Phosphorylation of transcription factor configurations", "Ubiquitination of nuclear membrane targets"],
+                correct: 1,
+                explanation: "DNA methylation of cytosine bases generally acts to stabilize closed chromatin structures, silencing gene transcription locally."
+            },
+            {
+                question: "Which metabolic waste product is generated by human skeletal muscles during intense anaerobic exercise?",
+                options: ["Ethanol conversion molecules", "Lactic Acid (Lactate)", "Carbonic acid solids", "Uric acid crystallization profiles"],
+                correct: 1,
+                explanation: "When oxygen levels drop, pyruvate is diverted into lactic acid fermentation to regenerate the NAD+ needed to keep glycolysis running."
+            },
+            {
+                question: "Which condition triggers the hyperpolarization phase of a nerve cell action potential?",
+                options: ["Prolonged opening of voltage-gated potassium channels", "Rapid inactivation of sodium-potassium pumps", "Inflow of calcium ions via presynaptic gates", "Closure of leakage channels across nodes"],
+                correct: 0,
+                explanation: "Slow-closing voltage-gated potassium channels allow an excess of potassium ions to exit, pulling the membrane potential below its resting level."
+            },
+            {
+                question: "Which cross profile identifies an unknown dominant phenotype's genotype by breeding it with a homozygous recessive individual?",
+                options: ["Monohybrid testcross tracking", "Reciprocal tracking cross combinations", "Dihybrid separation evaluation crosses", "F2 population inbreeding checks"],
+                correct: 0,
+                explanation: "Breeding the unknown dominant individual with a homozygous recessive tester reveals its genotype based on whether recessive offspring appear."
+            },
+            {
+                question: "Which secondary messenger pathway is activated when glucagon binds to its receptors on liver cells?",
+                options: ["Tyrosine kinase phosphorylation cascades", "The Adenylyl Cyclase - cAMP pathway", "Inositol trisphosphate (IP3) calcium loops", "Intracellular nuclear receptor direct translation"],
+                correct: 1,
+                explanation: "Glucagon receptors are G-protein coupled receptors that activate adenylyl cyclase, raising intracellular cAMP to trigger glycogen breakdown."
+            },
+            {
+                question: "Which type of mutation shifts the entire downstream reading frame of an mRNA transcript?",
+                options: ["Single base substitution transition", "Base insertion or deletion not in multiples of three", "Inversion of an internal triplet codon", "Silent structural sequence variation"],
+                correct: 1,
+                explanation: "Inserting or deleting nucleotides in quantities not divisible by three shifts the triplet codon reading frame, altering all downstream amino acids."
+            },
+            {
+                question: "Which vascular structure carries nutrient-rich blood directly from the mammalian digestive tract to the liver?",
+                options: ["Hepatic Artery channels", "Hepatic Portal Vein pathways", "Inferior Vena Cava lines", "Renal vascular drainage paths"],
+                correct: 1,
+                explanation: "The hepatic portal vein routes blood from the gastrointestinal tract to the liver, allowing nutrients and toxins to be processed first."
+            },
+            {
+                question: "Which key evolutionary adaptation helps camels conserve water by reducing filtration loss through long nephron loops?",
+                options: ["Large cortical glomerulus units", "Elongated loops of Henle running deep into the medulla", "Elimination of collecting duct channels", "Secreted uric acid crystal pastes"],
+                correct: 1,
+                explanation: "Elongated loops of Henle establish a steep medullary osmotic gradient, maximizing water reabsorption and producing highly concentrated urine."
+            },
+            {
+                question: "Which enzyme uses an RNA primer to initiate the synthesis of lagging strand Okazaki fragments?",
+                options: ["DNA Ligase linking networks", "DNA Primase within the primosome complex", "Topoisomerase structural units", "Reverse Transcriptase configurations"],
+                correct: 1,
+                explanation: "DNA primase synthesizes short RNA primers that provide the free 3'-OH groups required by DNA polymerase to start synthesis."
+            },
+            {
+                question: "Which molecular structure anchors animal cells down to external extracellular matrix layers?",
+                options: ["Cadherin protein bridge junctions", "Integrin receptor proteins matching fibronectins", "Connexon communication pores", "Claudin sealing networks"],
+                correct: 1,
+                explanation: "Integrins span the plasma membrane to connect the intracellular actin cytoskeleton to extracellular matrix proteins like fibronectin."
+            },
+            {
+                question: "Which hormone coordinates with the parathyroid hormone to lower blood calcium levels when they rise too high?",
+                options: ["Calcidiol activation formulas", "Calcitonin secreted by thyroid parafollicular cells", "Aldosterone fluid controls", "Cortisol stress tracking baselines"],
+                correct: 1,
+                explanation: "Calcitonin lowers blood calcium levels by inhibiting bone-resorbing osteoclasts and increasing renal calcium excretion."
+            },
+            {
+                question: "Which adaptation allows deep sea hydrothermal vent bacteria to fix carbon without using solar photon energy?",
+                options: ["Anoxygenic photosynthesis pathways", "Chemoautotrophic oxidation of inorganic compounds like H2S", "Heterotrophic ingestion of organic marine snow", "CAM pathway carbon fixation cycles"],
+                correct: 1,
+                explanation: "Chemoautotrophs harvest chemical energy by oxidizing inorganic molecules like hydrogen sulfide ($H_2S$) to power carbon fixation."
+            },
+            {
+                question: "Which structural feature aligns chromosomes along the cell equator during metaphase?",
+                options: ["The contractile ring contracting", "Opposing forces exerted by kinetochore microtubules", "Nuclear envelope membrane pressure loops", "Histone core clustering condensation shifts"],
+                correct: 1,
+                explanation: "Metaphase alignment results from balanced, opposing tension exerted by kinetochore microtubules extending from opposite spindle poles."
+            },
+            {
+                question: "Which configuration change protects bacterial plasmids from degradation by their own restriction endonucleases?",
+                options: ["Excision of targeting sequence structures", "Site-specific DNA methylation by methyltransferase enzymes", "Histone winding protections", "Conversion into single-stranded variants"],
+                correct: 1,
+                explanation: "Bacteria use protective methyltransferases to add methyl groups to restriction sites, preventing their own endonucleases from cutting their DNA."
+            },
+            {
+                question: "Which condition causes global down-regulation of transcription via the stringent response during bacterial starvation?",
+                options: ["Accumulation of uncharged tRNAs triggering ppGpp synthesis", "High levels of cyclic AMP activating repressor structures", "Accelerated translation tracking speeds", "Rapid breakdown of internal sigma factors"],
+                correct: 0,
+                explanation: "Uncharged tRNAs binding to ribosomes during amino acid starvation activate RelA to synthesize ppGpp, which down-regulates transcription."
+            },
+            {
+                question: "Which key ecosystem role is performed by specialized autotrophic nitrifying bacteria?",
+                options: ["Converting nitrogen gas directly into ammonia compounds", "Oxidizing ammonium ions into nitrite and nitrate variants", "Reducing nitrate pools back into gaseous nitrogen layers", "Decomposing leaf litter tracking matrices"],
+                correct: 1,
+                explanation: "Nitrifying bacteria like Nitrosomonas and Nitrobacter oxidize toxic ammonium into nitrites and nitrates, converting nitrogen into a form plants can absorb."
+            },
+            {
+                question: "Which mechanism allows a single eukaryotic gene to encode multiple distinct protein isoforms?",
+                options: ["Alternative splicing of pre-mRNA exons", "Gene duplication events during meiotic division", "Variations in polyadenylation tail lengths", "Frameshift errors during translation processes"],
+                correct: 0,
+                explanation: "Alternative splicing rearranges exon combinations within a pre-mRNA transcript, allowing one gene to produce multiple distinct protein profiles."
+            },
+            {
+                question: "Which symptom indicates a lack of functional surfactant production inside infant respiratory networks?",
+                options: ["Alveolar collapse caused by high surface tension forces", "Excessive mucus production blocking bronchioles", "Inability of hemoglobin to bind oxygen", "Loss of elasticity across diaphragm muscles"],
+                correct: 0,
+                explanation: "Surfactant reduces surface tension inside alveoli; without it, alveoli collapse during exhalation, leading to infant respiratory distress syndrome."
+            },
+            {
+                question: "Which structural element forms the main barrier that prevents path variants from entering mammalian central nervous systems?",
+                options: ["The meningeal envelope matrix", "Endothelial tight junctions forming the blood-brain barrier", "Astrocyte cytoplasmic storage walls", "Phagocytic microglia tracking grids"],
+                correct: 1,
+                explanation: "Tight junctions between endothelial cells in brain capillaries form a highly selective blood-brain barrier that protects the CNS from circulating pathogens."
+            },
+            {
+                question: "Which protein configuration state establishes the absolute refractory period across an axon membrane?",
+                options: ["Sustained opening of potassium channels", "Inactivation gates of voltage-gated sodium channels closing", "Sodium-potassium ATPase units resetting pump directions", "Calcium channel inactivation blocks dropping"],
+                correct: 1,
+                explanation: "The absolute refractory period occurs when voltage-gated sodium channel inactivation gates close, preventing any new action potentials from firing."
+            },
+            {
+                question: "Which component of the standard mammalian nephron functions as the primary target site for Antidiuretic Hormone (ADH)?",
+                options: [" Bowman's capsule filtration podocytes", "Proximal Convoluted Tubule cells", "Descending loops of Henle segments", "Collecting duct principal cell membranes"],
+                correct: 3,
+                explanation: "ADH binds to receptors on collecting duct cells, triggering aquaporin insertion to increase water reabsorption and concentrate urine."
+            },
+            {
+                question: "Which type of selection dynamic eliminates extreme phenotypes, favoring intermediate traits within stable environments?",
+                options: ["Directional selective pushes", "Disruptive phenotypic tracking", "Stabilizing natural selection", "Sexual dimorphism selections"],
+                correct: 2,
+                explanation: "Stabilizing selection targets and weeds out extreme phenotypic variations, selecting for intermediate traits that suit stable environmental conditions."
+            },
+            {
+                question: "Which structural feature allows lipid-soluble steroid hormones to bypass standard transmembrane signaling cascades?",
+                options: ["Using specialized active transport channels", "Diffusing directly through the lipid bilayer to bind intracellular receptors", "Activating G-protein transformations upon entry", "Binding directly to outer nuclear pore proteins"],
+                correct: 1,
+                explanation: "Steroid hormones are hydrophobic, allowing them to pass directly through the plasma membrane to bind intracellular or nuclear receptors."
+            },
+            {
+                question: "Which phase of cellular respiration releases the first carbon dioxide waste molecules from processing glucose?",
+                options: ["Glycolysis conversions", "Pyruvate oxidation (The Link Reaction)", "The Citric Acid Cycle closing steps", "Oxidative phosphorylation actions"],
+                correct: 1,
+                explanation: "Pyruvate oxidation converts three-carbon pyruvate into two-carbon acetyl-CoA, releasing the first $CO_2$ molecule of the respiratory pathway."
+            },
+            {
+                question: "Which unique molecule acts as the primary structure stabilizing cell walls within Fungi kingdoms?",
+                options: ["Peptidoglycan matrix crosslinks", "Cellulose fiber arrays", "Chitin polymer networks", "Lignin chemical configurations"],
+                correct: 2,
+                explanation: "Fungal cell walls are reinforced with chitin, a durable, nitrogen-containing polysaccharide that protects the cells from osmotic swelling."
+            },
+            {
+                question: "Which transport step directly establishes the steep concentration gradients used by secondary active transport systems?",
+                options: ["Facilitated diffusion through channel routes", "Primary active transport powered by ATP hydrolysis", "Simple passive osmosis across bilayers", "Endocytic vesicle ingestion steps"],
+                correct: 1,
+                explanation: "Primary active transport systems use ATP to establish concentration gradients, which secondary systems then tap to power coupled transport."
+            },
+            {
+                question: "Which specific phase of meiotic cell division reduces chromosome numbers from diploid to haploid states?",
+                options: ["Anaphase I separation of homologous chromosomes", "Anaphase II separation of sister chromatids", "Metaphase II plate organization alignments", "Telophase II envelope closures"],
+                correct: 0,
+                explanation: "Anaphase I pulls homologous chromosome pairs apart to opposite poles, reducing the chromosome count from diploid to haploid."
+            },
+            {
+                question: "Which enzyme coordinates with amino acids to link them onto their matching tRNA molecules during translation prep?",
+                options: ["RNA Polymerase III engines", "Aminoacyl-tRNA synthetase enzymes", "Peptidyl transferase ribozyme lines", "DNA Helicase units"],
+                correct: 1,
+                explanation: "Aminoacyl-tRNA synthetases catalyze the specific linkage of an amino acid to its corresponding tRNA molecule, ensuring accurate translation."
+            },
+            {
+                question: "Which structural adaptation allows desert xerophyte leaves to minimize water loss from transpiration?",
+                options: ["Expanding leaf surface areas", "Sunken stomata lined with micro-hairs", "Eliminating protective cuticle coatings", "Increasing global stomatal densities"],
+                correct: 1,
+                explanation: "Sunken stomata trap moist air near the leaf surface, reducing the concentration gradient to slow down transpiration water loss."
+            },
+            {
+                question: "Which specialized molecular path handles the export of large, water-soluble proteins out of eukaryotic cells?",
+                options: ["Simple passive leakage routes", "Exocytosis via secretory vesicles fusing with the plasma membrane", "Active transport through carrier protein channels", "Receptor-mediated endocytosis configurations"],
+                correct: 1,
+                explanation: "Large polar macromolecules are packaged into secretory vesicles that fuse with the plasma membrane to release their contents via exocytosis."
+            },
+            {
+                question: "Which factor prevents cross-species fertilization when marine organisms release gametes freely into open ocean water?",
+                options: ["Species-specific binding interactions between egg and sperm surface proteins", "Anatomical structural shape mismatches", "Varying chromosome sizes stopping flagella locomotion", "Jelly coat density variance preventing swimming paths"],
+                correct: 0,
+                explanation: "External fertilization relies on highly specific surface protein interactions, like bindin, to ensure sperm only bind to eggs of the matching species."
+            },
+            {
+                question: "Which tracking mechanism coordinates the rhythmic contractions of the mammalian heart?",
+                options: ["The Atrioventricular (AV) node delaying contractions", "The Sinoatrial (SA) node acting as the primary pacemaker", "Purkinje fiber contraction delays", "Vagus nerve electrical spikes initiating beats"],
+                correct: 1,
+                explanation: "The Sinoatrial (SA) node generates spontaneous action potentials that spread across the atria to establish the heart's baseline rhythm."
+            },
+            {
+                question: "Which molecular complex coordinates translation by forming peptide bonds between amino acids?",
+                options: ["The spliceosome complex", "The peptidyl transferase center of the large ribosomal subunit", "RNA Polymerase II enzyme complexes", "Chaperonin folding assemblies"],
+                correct: 1,
+                explanation: "Peptidyl transferase, a ribozyme within the large ribosomal subunit, catalyzes the peptide bonds that link amino acids into proteins."
+            },
+            {
+                question: "Which factor acts as the primary limiting step for population growth within ecosystems reaching carrying capacity?",
+                options: ["Density-independent weather events", "Density-dependent resources like food, space, and disease pressures", "Baseline mutation rate variations", "Individual life expectancy changes"],
+                correct: 1,
+                explanation: "As populations near carrying capacity ($K$), density-dependent factors like resource competition and disease slow down growth rates."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let totalTimeSeconds = 9000; // 2 Hours 30 Minutes
+
+        const timerElement = document.getElementById('timer');
+        const timerInterval = setInterval(() => {
+            if (totalTimeSeconds <= 0) {
+                clearInterval(timerInterval);
+                showResults();
+                return;
+            }
+            totalTimeSeconds--;
+            let hrs = Math.floor(totalTimeSeconds / 3600);
+            let mins = Math.floor((totalTimeSeconds % 3600) / 60);
+            let secs = totalTimeSeconds % 60;
+            timerElement.textContent = `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }, 1000);
+
+        function buildNavigationGrid() {
+            const grid = document.getElementById('nav-grid');
+            grid.innerHTML = '';
+            quizData.forEach((_, index) => {
+                const item = document.createElement('div');
+                item.className = 'grid-item';
+                item.textContent = index + 1;
+                item.onclick = () => jumpToQuestion(index);
+                grid.appendChild(item);
+            });
+        }
+
+        function renderCurrentQuestion() {
+            const currentItem = quizData[currentQuestionIndex];
+            document.getElementById('q-num-label').textContent = `Question ${currentQuestionIndex + 1} of ${quizData.length}`;
+            document.getElementById('q-text').textContent = currentItem.question;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            currentItem.options.forEach((option, idx) => {
+                const li = document.createElement('li');
+                li.className = 'option-item';
+                if(userAnswers[currentQuestionIndex] === idx) {
+                    li.className += ' selected';
+                }
+
+                li.innerHTML = `
+                    <label>
+                        <input type="radio" name="answer" value="${idx}" ${userAnswers[currentQuestionIndex] === idx ? 'checked' : ''} onchange="selectOption(${idx})">
+                        <span>${option}</span>
+                    </label>
+                `;
+                optionsContainer.appendChild(li);
+            });
+
+            document.getElementById('prev-btn').style.visibility = currentQuestionIndex === 0 ? 'hidden' : 'visible';
+            
+            if (currentQuestionIndex === quizData.length - 1) {
+                document.getElementById('next-btn').classList.add('hidden');
+                document.getElementById('submit-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('next-btn').classList.remove('hidden');
+                document.getElementById('submit-btn').classList.add('hidden');
+            }
+
+            updateGridStyles();
+        }
+
+        function selectOption(index) {
+            userAnswers[currentQuestionIndex] = index;
+            const items = document.querySelectorAll('.option-item');
+            items.forEach((item, idx) => {
+                if(idx === index) item.classList.add('selected');
+                else item.classList.remove('selected');
+            });
+            updateGridStyles();
+        }
+
+        function updateGridStyles() {
+            const gridItems = document.querySelectorAll('.grid-item');
+            gridItems.forEach((item, idx) => {
+                item.className = 'grid-item'; 
+                if (idx === currentQuestionIndex) item.classList.add('active');
+                if (userAnswers[idx] !== null) item.classList.add('answered');
+            });
+        }
+
+        function changeQuestion(step) {
+            currentQuestionIndex += step;
+            renderCurrentQuestion();
+        }
+
+        function jumpToQuestion(index) {
+            currentQuestionIndex = index;
+            renderCurrentQuestion();
+        }
+
+        function showResults() {
+            clearInterval(timerInterval);
+            document.getElementById('quiz-container').classList.add('hidden');
+            
+            let correctCount = 0;
+            const reviewContainer = document.getElementById('review-list-container');
+            reviewContainer.innerHTML = '';
+
+            quizData.forEach((item, idx) => {
+                const isCorrect = userAnswers[idx] === item.correct;
+                if (isCorrect) correctCount++;
+
+                const reviewItem = document.createElement('div');
+                reviewItem.className = `review-item ${isCorrect ? 'correct-analysis' : 'wrong-analysis'}`;
+                
+                const chosenText = userAnswers[idx] !== null ? item.options[userAnswers[idx]] : "Unanswered / Skipped";
+                const correctText = item.options[item.correct];
+
+                reviewItem.innerHTML = `
+                    <span class="status-badge ${isCorrect ? 'badge-correct' : 'badge-wrong'}">${isCorrect ? 'Correct' : 'Incorrect'}</span>
+                    <p style="font-weight: 600; font-size: 1.1rem; margin-bottom: 10px;">Q${idx + 1}: ${item.question}</p>
+                    <p style="margin-bottom: 4px;"><strong>Your Selection:</strong> <span style="color: ${isCorrect ? '#16803d' : '#b91c1c'};">${chosenText}</span></p>
+                    ${!isCorrect ? `<p><strong>Correct Answer:</strong> <span style="color: #16803d; font-weight: 600;">${correctText}</span></p>` : ''}
+                    <div class="explanation-box">
+                        <strong>Explanation:</strong> ${item.explanation}
+                    </div>
+                `;
+                reviewContainer.appendChild(reviewItem);
+            });
+
+            const scorePercentage = Math.round((correctCount / quizData.length) * 100);
+            const scoreDisplay = document.getElementById('score-text');
+            scoreDisplay.textContent = `${scorePercentage}%`;
+            
+            const feedback = document.getElementById('feedback-text');
+            feedback.textContent = `You answered ${correctCount} out of ${quizData.length} questions correctly. A detailed analysis of your correct and incorrect answers can be reviewed below.`;
+
+            document.getElementById('results-container').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        buildNavigationGrid();
+        renderCurrentQuestion();
+    </script>
+</body>
+</html>
